@@ -28,8 +28,5 @@
     "date time"
   ],
   "author": "Ponlawat Khamlae",
-  "license": "MIT",
-  "dependencies": {
-    "@rollup/plugin-terser": "^0.4.4"
-  }
+  "license": "MIT"
 }

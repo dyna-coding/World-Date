@@ -749,6 +749,8 @@ The function `fromISOString` creates a new `WorldDate` object from a given ISO d
 
 A `WorldDate` object is being returned.
 
+Throws an error if the string cannot be parsed as a date.
+
 ### Example
 
 ```typescript
@@ -768,6 +770,8 @@ The function `fromUTCString` converts a UTC date string into a `WorldDate` objec
 ### Returns
 
 An instance of the `WorldDate` class is being returned, created from a `Date` object parsed from the input `dateString`.
+
+Throws an error if the string cannot be parsed as a date.
 
 ### Example
 
@@ -997,7 +1001,7 @@ console.log(dayOfYear);
 
 ## Function: getWeekOfYear
 
-The function `getWeekOfYear` calculates the week number of a given date within a year.
+The function `getWeekOfYear` calculates the ISO 8601 week number of a given date within a year. It does not modify the date it is called on.
 
 ### Returns
 
@@ -1033,7 +1037,7 @@ The function `getDaysInYear` returns the number of days in a year based on wheth
 
 ### Returns
 
-The `getDaysInYear()` method returns the number of days in a year based on whether it is a leap year or not. If the year of the date object is divisible by 4 (leap year condition), it returns 366 (number of days in a leap year), otherwise it returns 365 (number of days in a non-leap year).
+The `getDaysInYear()` method returns the number of days in a year based on whether it is a leap year or not. It returns 366 for a leap year, otherwise it returns 365.
 
 ### Example
 

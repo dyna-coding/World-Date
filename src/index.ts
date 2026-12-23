@@ -25,6 +25,9 @@ class WorldDate extends Date {
      * object.
      */
     addMilliseconds(milliseconds: number): WorldDate {
+        if (!isFinite(milliseconds)) {
+            throw new Error('Milliseconds must be a finite number');
+        }
         if (milliseconds < 0) {
             throw new Error('Milliseconds cannot be negative');
         }
@@ -42,6 +45,9 @@ class WorldDate extends Date {
      * object `result`.
      */
     minusMilliseconds(milliseconds: number): WorldDate {
+        if (!isFinite(milliseconds)) {
+            throw new Error('Milliseconds must be a finite number');
+        }
         if (milliseconds < 0) {
             throw new Error('Milliseconds cannot be negative');
         }
@@ -59,6 +65,9 @@ class WorldDate extends Date {
      * after adding the specified number of seconds.
      */
     addSeconds(seconds: number): WorldDate {
+        if (!isFinite(seconds)) {
+            throw new Error('Seconds must be a finite number');
+        }
         if (seconds < 0) {
             throw new Error('Seconds cannot be negative');
         }
@@ -78,6 +87,9 @@ class WorldDate extends Date {
      * object after subtracting the specified number of seconds.
      */
     minusSeconds(seconds: number): WorldDate {
+        if (!isFinite(seconds)) {
+            throw new Error('Seconds must be a finite number');
+        }
         if (seconds < 0) {
             throw new Error('Seconds cannot be negative');
         }
@@ -97,6 +109,9 @@ class WorldDate extends Date {
      * after adding the specified number of minutes.
      */
     addMinutes(minutes: number): WorldDate {
+        if (!isFinite(minutes)) {
+            throw new Error('Minutes must be a finite number');
+        }
         if (minutes < 0) {
             throw new Error('Minutes cannot be negative');
         }
@@ -116,6 +131,9 @@ class WorldDate extends Date {
      * object after subtracting the specified number of minutes.
      */
     minusMinutes(minutes: number): WorldDate {
+        if (!isFinite(minutes)) {
+            throw new Error('Minutes must be a finite number');
+        }
         if (minutes < 0) {
             throw new Error('Minutes cannot be negative');
         }
@@ -133,6 +151,9 @@ class WorldDate extends Date {
      * modified `Date` object `result`.
      */
     addHours(hours: number): WorldDate {
+        if (!isFinite(hours)) {
+            throw new Error('Hours must be a finite number');
+        }
         if (hours < 0) {
             throw new Error('Hours cannot be negative');
         }
@@ -149,6 +170,9 @@ class WorldDate extends Date {
      * modified `Date` object `result`.
      */
     minusHours(hours: number): WorldDate {
+        if (!isFinite(hours)) {
+            throw new Error('Hours must be a finite number');
+        }
         if (hours < 0) {
             throw new Error('Hours cannot be negative');
         }
@@ -168,6 +192,9 @@ class WorldDate extends Date {
      * after adding the specified number of days to the original date.
      */
     addDays(days: number): WorldDate {
+        if (!isFinite(days)) {
+            throw new Error('Days must be a finite number');
+        }
         if (days < 0) {
             throw new Error('Days cannot be negative');
         }
@@ -186,6 +213,9 @@ class WorldDate extends Date {
      * subtracting the specified number of days from the original date.
      */
     minusDays(days: number): WorldDate {
+        if (!isFinite(days)) {
+            throw new Error('Days must be a finite number');
+        }
         if (days < 0) {
             throw new Error('Days cannot be negative');
         }
@@ -204,6 +234,9 @@ class WorldDate extends Date {
      * after adding the specified number of months.
      */
     addMonths(months: number): WorldDate {
+        if (!isFinite(months)) {
+            throw new Error('Months must be a finite number');
+        }
         if (months < 0) {
             throw new Error('Months cannot be negative');
         }
@@ -221,6 +254,9 @@ class WorldDate extends Date {
      * the specified number of months.
      */
     minusMonths(months: number): WorldDate {
+        if (!isFinite(months)) {
+            throw new Error('Months must be a finite number');
+        }
         if (months < 0) {
             throw new Error('Months cannot be negative');
         }
@@ -237,6 +273,9 @@ class WorldDate extends Date {
      * @returns A new WorldDate object with the date increased by the specified number of years.
      */
     addYears(years: number): WorldDate {
+        if (!isFinite(years)) {
+            throw new Error('Years must be a finite number');
+        }
         if (years < 0) {
             throw new Error('Years cannot be negative');
         }
@@ -254,6 +293,9 @@ class WorldDate extends Date {
      * years.
      */
     minusYears(years: number): WorldDate {
+        if (!isFinite(years)) {
+            throw new Error('Years must be a finite number');
+        }
         if (years < 0) {
             throw new Error('Years cannot be negative');
         }
@@ -550,14 +592,14 @@ class WorldDate extends Date {
      * ISO format, such as "2022-01-01T12:00:00Z". The `fromISOString` function attempts to create a
      * new `WorldDate` object by parsing this string into a JavaScript `Date`
      * @returns A `WorldDate` object is being returned.
+     * @throws An error if the string cannot be parsed as a date.
      */
     static fromISOString(dateString: string): WorldDate {
-        try {
-            return new WorldDate(new Date(dateString));
-        }
-        catch (e) {
+        const date = new WorldDate(dateString);
+        if (!date.isValid()) {
             throw new Error('Invalid ISO string');
         }
+        return date;
     }
 
     
@@ -568,14 +610,14 @@ class WorldDate extends Date {
      * to a JavaScript `Date` object.
      * @returns An instance of the `WorldDate` class is being returned, created from a `Date` object
      * parsed from the input `dateString`.
+     * @throws An error if the string cannot be parsed as a date.
      */
     static fromUTCString(dateString: string): WorldDate {
-        try {
-            return new WorldDate(new Date(dateString));
-        }
-        catch (e) {
+        const date = new WorldDate(dateString);
+        if (!date.isValid()) {
             throw new Error('Invalid date string');
         }
+        return date;
     }
 
     
@@ -734,15 +776,18 @@ class WorldDate extends Date {
     }
 
     /**
-     * The function `getWeekOfYear` calculates the week number of a given date within a year.
+     * The function `getWeekOfYear` calculates the ISO 8601 week number of a given date within a year.
+     * It does not modify the date it is called on.
      * @returns The `getWeekOfYear` function returns the week number of the year for a given date.
      */
     getWeekOfYear(): number {
-        const date = this;
+        const date = new Date(this.getTime());
         date.setHours(0, 0, 0, 0);
         date.setDate(date.getDate() + 4 - (date.getDay() || 7));
         const yearStart = new Date(date.getFullYear(), 0, 1);
-        return Math.ceil((((date.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
+        // Round to whole days so a daylight saving shift cannot change the week.
+        const daysSinceYearStart = Math.round((date.getTime() - yearStart.getTime()) / 86400000);
+        return Math.ceil((daysSinceYearStart + 1) / 7);
     }
 
     /**
@@ -758,12 +803,11 @@ class WorldDate extends Date {
      * The function `getDaysInYear` returns the number of days in a year based on whether it is a leap
      * year or not.
      * @returns The `getDaysInYear()` method returns the number of days in a year based on whether it
-     * is a leap year or not. If the year of the date object is divisible by 4 (leap year condition),
-     * it returns 366 (number of days in a leap year), otherwise it returns 365 (number of days in a
-     * non-leap year).
+     * is a leap year or not. It returns 366 for a leap year (see `isLeapYear`), otherwise it returns
+     * 365.
      */
     getDaysInYear(): number {
-        return this.getFullYear() % 4 === 0 ? 366 : 365;
+        return this.isLeapYear() ? 366 : 365;
     }
 
     /**

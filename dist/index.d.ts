@@ -347,6 +347,7 @@ declare class WorldDate extends Date {
      * ISO format, such as "2022-01-01T12:00:00Z". The `fromISOString` function attempts to create a
      * new `WorldDate` object by parsing this string into a JavaScript `Date`
      * @returns A `WorldDate` object is being returned.
+     * @throws An error if the string cannot be parsed as a date.
      */
     static fromISOString(dateString: string): WorldDate;
     /**
@@ -356,6 +357,7 @@ declare class WorldDate extends Date {
      * to a JavaScript `Date` object.
      * @returns An instance of the `WorldDate` class is being returned, created from a `Date` object
      * parsed from the input `dateString`.
+     * @throws An error if the string cannot be parsed as a date.
      */
     static fromUTCString(dateString: string): WorldDate;
     /**
@@ -458,7 +460,8 @@ declare class WorldDate extends Date {
      */
     getDayOfYear(): number;
     /**
-     * The function `getWeekOfYear` calculates the week number of a given date within a year.
+     * The function `getWeekOfYear` calculates the ISO 8601 week number of a given date within a year.
+     * It does not modify the date it is called on.
      * @returns The `getWeekOfYear` function returns the week number of the year for a given date.
      */
     getWeekOfYear(): number;
@@ -472,9 +475,8 @@ declare class WorldDate extends Date {
      * The function `getDaysInYear` returns the number of days in a year based on whether it is a leap
      * year or not.
      * @returns The `getDaysInYear()` method returns the number of days in a year based on whether it
-     * is a leap year or not. If the year of the date object is divisible by 4 (leap year condition),
-     * it returns 366 (number of days in a leap year), otherwise it returns 365 (number of days in a
-     * non-leap year).
+     * is a leap year or not. It returns 366 for a leap year (see `isLeapYear`), otherwise it returns
+     * 365.
      */
     getDaysInYear(): number;
     /**
